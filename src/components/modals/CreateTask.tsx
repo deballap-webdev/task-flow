@@ -66,6 +66,7 @@ const CreateTask = ({ setIsCreateTaskOpen }: PropsType) => {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           required
+          autoComplete="off"
         />
         <p
           className={` text-[0.8rem] font-medium ${title.length > 80 ? "text-danger" : "text-text-secondary"}`}
@@ -89,6 +90,7 @@ const CreateTask = ({ setIsCreateTaskOpen }: PropsType) => {
         rows={4}
         value={desc}
         onChange={(e) => setDesc(e.target.value)}
+        autoComplete="off"
       ></textarea>
     </div>
   );
