@@ -19,15 +19,6 @@ export type TaskStateType = {
   tasks: TaskItemType[];
 };
 
-/* const initTaskItem: TaskItemType = {
-  title: "",
-  description: "",
-  timeStamp: 0,
-  id: "",
-  status: "pending",
-  priority: "medium",
-};
- */
 const initTaskState: TaskStateType = {
   tasks: [],
 };

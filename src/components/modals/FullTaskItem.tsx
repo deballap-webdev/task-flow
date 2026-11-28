@@ -12,6 +12,7 @@ import PriorityBadge from "../ui/PriorityBadge";
 import useTask from "../../hooks/useTask";
 import Xbutton from "../ui/Xbutton";
 import useEscapeModal from "../../hooks/useEscapeModal";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 type PropsType = {
   task: TaskItemType;
@@ -27,6 +28,7 @@ const FullTaskItem = ({
   const { dispatch, REDUCER_ACTION } = useTask();
 
   useEscapeModal(true, setIsFullItemOpen);
+  const modalRef = useFocusTrap(true);
 
   const toggleStatus = () =>
     dispatch({ type: REDUCER_ACTION.TGSTATUS, payload: task });
@@ -137,6 +139,7 @@ const FullTaskItem = ({
 
   return (
     <div
+      ref={modalRef}
       className="fixed overflow-y-auto  inset-0 items-start justify-center flex z-30 backrop-blur-sm bg-bg-overlay"
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsFullItemOpen(false);

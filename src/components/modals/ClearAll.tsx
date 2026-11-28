@@ -1,5 +1,6 @@
 import type { TaskItemType } from "../../context/TaskProvider";
 import useEscapeModal from "../../hooks/useEscapeModal";
+import useFocusTrap from "../../hooks/useFocusTrap";
 import useTask from "../../hooks/useTask";
 import Xbutton from "../ui/Xbutton";
 
@@ -15,6 +16,7 @@ const ClearAll = ({
   filteredTasks = [],
 }: PropsType) => {
   const { dispatch, REDUCER_ACTION } = useTask();
+  const modalRef = useFocusTrap(true);
 
   const onClear = () => {
     if (type === "all") {
@@ -31,6 +33,7 @@ const ClearAll = ({
 
   return (
     <div
+      ref={modalRef}
       className="fixed overflow-y-auto inset-0 items-start justify-center flex z-30 backrop-blur-sm bg-bg-overlay"
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsClearAllOpen(false);

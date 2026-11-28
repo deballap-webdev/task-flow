@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { type TaskItemType } from "../../context/TaskProvider";
-import useTask from "../../Hooks/useTask";
+import useTask from "../../hooks/useTask";
 import Xbutton from "../ui/Xbutton";
-import useEscapeModal from "../../Hooks/useEscapeModal";
+import useEscapeModal from "../../hooks/useEscapeModal";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 type Priority = "low" | "medium" | "high";
 
@@ -18,6 +19,7 @@ const CreateTask = ({ setIsCreateTaskOpen }: PropsType) => {
   const [priority, setPriority] = useState<Priority>("low");
   const { dispatch, REDUCER_ACTION } = useTask();
   useEscapeModal(true, setIsCreateTaskOpen);
+  const modalRef = useFocusTrap(true);
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -134,6 +136,7 @@ const CreateTask = ({ setIsCreateTaskOpen }: PropsType) => {
 
   return (
     <div
+      ref={modalRef}
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsCreateTaskOpen(false);
       }}

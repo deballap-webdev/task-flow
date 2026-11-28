@@ -3,6 +3,7 @@ import { type TaskItemType } from "../../context/TaskProvider";
 import Xbutton from "../ui/Xbutton";
 import useTask from "../../hooks/useTask";
 import useEscapeModal from "../../hooks/useEscapeModal";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 type Priority = "low" | "medium" | "high";
 
@@ -19,6 +20,7 @@ const EditTask = ({ setIsEditTaskOpen, task }: PropsType) => {
   const [priority, setPriority] = useState<Priority>(task.priority);
   const { dispatch, REDUCER_ACTION } = useTask();
   useEscapeModal(true, setIsEditTaskOpen);
+  const modalRef = useFocusTrap(true);
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -131,6 +133,7 @@ const EditTask = ({ setIsEditTaskOpen, task }: PropsType) => {
 
   return (
     <div
+      ref={modalRef}
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsEditTaskOpen(false);
       }}
