@@ -1,5 +1,6 @@
 import { useLocation, useSearchParams } from "react-router";
 import type { TaskItemType } from "../context/TaskProvider";
+import { useEffect, useRef, useState } from "react";
 
 const useFilteredTasks = (tasks: TaskItemType[], searchText: string = "") => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -7,17 +8,30 @@ const useFilteredTasks = (tasks: TaskItemType[], searchText: string = "") => {
 
   const priorityQuery = searchParams.get("priority") || "all";
 
+  const priority = useRef<"all" | "low" | "medium" | "high">("all");
+
   const handlePriorityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const value = e.target.value;
+    priority.current = e.target.value as typeof priority.current;
     setSearchParams((prev) => {
-      if (value === "all") {
+      if (priority.current === "all") {
         prev.delete("priority");
       } else {
-        prev.set("priority", value);
+        prev.set("priority", priority.current);
       }
       return prev;
     });
   };
+
+  useEffect(() => {
+    setSearchParams((prev) => {
+      if (priority.current === "all") {
+        prev.delete("priority");
+      } else {
+        prev.set("priority", priority.current);
+      }
+      return prev;
+    });
+  }, [searchParams, setSearchParams]);
 
   const filteredTasks = tasks.filter((task) => {
     const statusLookUp = {
