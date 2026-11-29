@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { LuCircleCheck, LuCircleDashed, LuListTodo } from "react-icons/lu";
-import { NavLink } from "react-router";
+import { NavLink, useLocation } from "react-router";
 
 type Status = "All tasks" | "Pending" | "Completed";
 
@@ -13,6 +13,8 @@ type PropsType = {
 type Icons = Record<Status, ReactElement>;
 
 const SidebarNavLink = ({ status, count, to }: PropsType): ReactElement => {
+  const location = useLocation();
+
   const icons: Icons = {
     "All tasks": <LuListTodo />,
     Completed: <LuCircleCheck />,
@@ -21,7 +23,7 @@ const SidebarNavLink = ({ status, count, to }: PropsType): ReactElement => {
 
   const content = (
     <NavLink
-      to={to}
+      to={{ pathname: to, search: location.search }}
       className={({ isActive }) =>
         `flex items-center w-45 gap-2 justify-between ${isActive ? "active" : "inactive"} px-3 py-2 rounded-xl focus:outline-1 focus:outline-primary  `
       }
