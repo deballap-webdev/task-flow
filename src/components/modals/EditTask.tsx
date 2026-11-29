@@ -40,7 +40,9 @@ const EditTask = ({ setIsEditTaskOpen, task }: PropsType) => {
   const header = (
     <header className="flex justify-between">
       <div>
-        <h2 className="font-bold text-text-primary text-[1.2rem]">Edit task</h2>
+        <h2 className="font-bold text-text-primary text-[1.2rem]" id="editTask">
+          Edit task
+        </h2>
         <p className="text-[0.8rem] text-text-secondary">
           Make a quick update to this task.
         </p>
@@ -119,6 +121,7 @@ const EditTask = ({ setIsEditTaskOpen, task }: PropsType) => {
     <div className="flex justify-end gap-2">
       <button
         type="button"
+
         className="shadow-sm border-border-default border rounded-[10px] px-3 py-1.5 font-medium text-text-primary cursor-pointer focus:outline-1 focus:outline-primary bg-bg-surface hover:filter hover:brightness-[97.5%]"
         onClick={() => setIsEditTaskOpen(false)}
       >
@@ -135,7 +138,10 @@ const EditTask = ({ setIsEditTaskOpen, task }: PropsType) => {
 
   return (
     <div
+      aria-modal="true"
+      role="dialogue"
       ref={modalRef}
+      aria-labelledby="editTask"
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsEditTaskOpen(false);
       }}

@@ -6,7 +6,7 @@ import CreateTask from "../components/modals/CreateTask";
 import TaskList from "../components/TaskList";
 import ClearAll from "../components/modals/ClearAll";
 import { useState } from "react";
-import useFilteredTasks from "../hooks/useFilteredTasks";
+import useFilteredTasks from "../hooks/useFilteredTasks.ts";
 
 type PropsType = {
   isCreateTaskOpen: boolean;

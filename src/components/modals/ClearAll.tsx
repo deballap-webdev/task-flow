@@ -34,6 +34,9 @@ const ClearAll = ({
   return (
     <div
       ref={modalRef}
+      role="dialogue"
+      aria-modal="true"
+      aria-labelledby="clear"
       className="fixed overflow-y-auto inset-0 items-start justify-center flex z-30 backrop-blur-sm bg-bg-overlay"
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsClearAllOpen(false);
@@ -42,7 +45,9 @@ const ClearAll = ({
       <div className="bg-bg-surface p-3  my-auto w-[clamp(250px,50vw,480px)] rounded-xl flex flex-col gap-5">
         <div className="flex justify-between">
           <div>
-            <h3 className="text-[1.2rem] font-bold">Clear {type} tasks?</h3>
+            <h3 className="text-[1.2rem] font-bold" id="clear">
+              Clear {type} tasks?
+            </h3>
             <p className="text-text-muted ">This action cannot be undone</p>
           </div>
           <Xbutton onClick={() => setIsClearAllOpen(false)} />
@@ -59,7 +64,7 @@ const ClearAll = ({
             className="text-text-on-primary bg-danger hover:bg-danger-hover px-3 py-1.5 rounded-[10px] focus:outline-1 focus:outline-primary cursor-pointer"
             onClick={onClear}
           >
-            Clear All
+            Clear {type}
           </button>
         </div>
       </div>

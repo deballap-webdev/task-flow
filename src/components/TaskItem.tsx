@@ -52,20 +52,20 @@ const TaskItem = ({ task }: PropsType) => {
   );
 
   const dateAndPriority = (
-    <div className="flex gap-3 mt-3">
+    <span className="flex gap-3 mt-3">
       <PriorityBadge priority={task.priority} />
-      <div className="flex items-center gap-1 text-text-muted text-[0.8rem]">
+      <span className="flex items-center gap-1 text-text-muted text-[0.8rem]">
         <LuCalendarDays />
         <p>{date}</p>
-      </div>
-    </div>
+      </span>
+    </span>
   );
 
   const taskActions = (
-    <div className="flex gap-0.5">
+    <span className="flex gap-0.5">
       <EditButton onClick={onEdit} />
       <DeleteButton onClick={onDelete} />
-    </div>
+    </span>
   );
 
   return (
@@ -74,8 +74,13 @@ const TaskItem = ({ task }: PropsType) => {
         className="flex gap-3 justify-between bg-bg-surface shadow-sm border border-border-default rounded-xl hover:shadow-md hover:cursor-pointer hover:brightness-[97.5%] index p-6 focus:outline-1 focus:outline-primary"
         tabIndex={0}
         onClick={() => setIsFullItemOpen(true)}
+        onKeyDown={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (e.key === "Enter" || e.code === "Space") setIsFullItemOpen(true);
+        }}
       >
-        <div className="flex gap-3">
+        <span className="flex gap-3">
           <input
             type="checkbox"
             checked={isChecked}
@@ -84,11 +89,12 @@ const TaskItem = ({ task }: PropsType) => {
 
             onClick={(e) => e.stopPropagation()}
           />
-          <div>
+          <span>
             {titleAndDesc}
             {dateAndPriority}
-          </div>
-        </div>
+          </span>
+        </span>
+
         {taskActions}
       </li>
       {isEditTaskOpen && (

@@ -23,8 +23,8 @@ const Header = ({
       </label>
       <input
         type="search"
-        name="searchText"
-        id="searchText"
+        name="searchTasks"
+        id="searchTasks"
         placeholder="Search tasks..."
         className="text-[0.8rem] placeholder:text-text-muted w-full focus:outline-none"
         value={searchText}

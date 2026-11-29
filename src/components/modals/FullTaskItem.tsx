@@ -139,6 +139,9 @@ const FullTaskItem = ({
 
   return (
     <div
+      aria-label="Full Task View"
+      aria-modal="true"
+      role="dialogue"
       ref={modalRef}
       className="fixed overflow-y-auto  inset-0 items-start justify-center flex z-30 backrop-blur-sm bg-bg-overlay"
       onClick={(e) => {

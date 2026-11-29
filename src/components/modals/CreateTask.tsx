@@ -23,7 +23,7 @@ const CreateTask = ({ setIsCreateTaskOpen }: PropsType) => {
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (title.trim().length > 80) return;
+    if (title.length > 80 || !title.trim()) return;
     const taskItem: TaskItemType = {
       description: desc,
       title: title.trim(),
@@ -41,7 +41,10 @@ const CreateTask = ({ setIsCreateTaskOpen }: PropsType) => {
   const header = (
     <header className="flex justify-between">
       <div>
-        <h2 className="font-bold text-text-primary text-[1.2rem]">
+        <h2
+          className="font-bold text-text-primary text-[1.2rem]"
+          id="createTask"
+        >
           Create a task
         </h2>
         <p className="text-[0.8rem] text-text-secondary">
@@ -139,6 +142,9 @@ const CreateTask = ({ setIsCreateTaskOpen }: PropsType) => {
   return (
     <div
       ref={modalRef}
+      aria-modal="true"
+      role="dialogue"
+      aria-labelledby="createTask"
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsCreateTaskOpen(false);
       }}
