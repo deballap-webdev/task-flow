@@ -5,9 +5,14 @@ import { LuNotepadText } from "react-icons/lu";
 type PropsType = {
   tasks: TaskItemType[];
   setIsCreateTaskOpen: (b: boolean) => void;
+  isFiltered: boolean;
 };
 
-const TaskList = ({ tasks, setIsCreateTaskOpen }: PropsType) => {
+const TaskList = ({
+  tasks,
+  setIsCreateTaskOpen,
+  isFiltered = false,
+}: PropsType) => {
   const taskList = (
     <ul className="flex flex-col gap-4">
       {tasks.map((task) => (
@@ -20,7 +25,11 @@ const TaskList = ({ tasks, setIsCreateTaskOpen }: PropsType) => {
     <div className="bg-bg-surface flex flex-col items-center py-8 gap-4 rounded-xl border border-border-default border-dashed">
       <LuNotepadText className="bg-badge-low-bg text-badge-low-text h-10 w-10 p-2 rounded-xl" />
       <div className="flex flex-col items-center">
-        <p className="font-bold">Nothing here yet</p>
+        {isFiltered ? (
+          <p className="font-bold">No tasks found</p>
+        ) : (
+          <p className="font-bold">Nothing here yet</p>
+        )}
         <p className="text-text-muted text-[0.9rem]">
           A fresh start. Add a task whenever your'e ready
         </p>

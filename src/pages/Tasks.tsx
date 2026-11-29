@@ -149,7 +149,11 @@ const Tasks = ({
   );
 
   const mainList = (
-    <TaskList tasks={filteredTasks} setIsCreateTaskOpen={setIsCreateTaskOpen} />
+    <TaskList
+      tasks={filteredTasks}
+      setIsCreateTaskOpen={setIsCreateTaskOpen}
+      isFiltered={!!tasks.length}
+    />
   );
 
   const content = (
