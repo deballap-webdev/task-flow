@@ -2,6 +2,8 @@ import { LuCheck, LuNotepadText } from "react-icons/lu";
 import useTask from "../hooks/useTask.ts";
 import SidebarNavLink from "./SidebarNavLink";
 import Xbutton from "./ui/Xbutton";
+import useFocusTrap from "../hooks/useFocusTrap.ts";
+import useEscapeModal from "../hooks/useEscapeModal.ts";
 
 type PropsType = {
   isNavOpen: boolean;
@@ -10,6 +12,8 @@ type PropsType = {
 
 const Sidebar = ({ isNavOpen, setIsNavOpen }: PropsType) => {
   const { pendingTasks, completedTasks, totalTasks } = useTask();
+  const modalRef = useFocusTrap(isNavOpen);
+  useEscapeModal(isNavOpen, setIsNavOpen);
 
   const header = (
     <header className={"flex justify-between gap-4 items-start"}>
@@ -60,9 +64,15 @@ const Sidebar = ({ isNavOpen, setIsNavOpen }: PropsType) => {
   const content = (
     <>
       {isNavOpen && (
-        <div className="fixed top-0 inset-0 backdrop-blur-sm z-20 bg-bg-overlay w-screen min-h-screen" />
+        <div
+          className="fixed top-0 inset-0 backdrop-blur-sm z-20 bg-bg-overlay w-screen min-h-screen"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsNavOpen(false);
+          }}
+        />
       )}
       <aside
+        ref={modalRef}
         aria-label="Sidebar Navigation"
         className={`sm:flex sm:sticky ${isNavOpen ? "flex" : "hidden"} flex-col  justify-between min-h-fit h-screen fixed left-0 top-0 p-4 border-r  bg-bg-surface border-border-default w-fit gap-5 z-25`}
       >

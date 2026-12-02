@@ -24,7 +24,7 @@ const EditTask = ({ setIsEditTaskOpen, task }: PropsType) => {
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (title.length > 80 || !title.trim().length) return;
+    if (title.length > 80 || !title.trim()) return;
     const taskItem: TaskItemType = {
       ...task,
       description: desc,
