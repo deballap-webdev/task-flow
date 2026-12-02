@@ -14,6 +14,9 @@ const Sidebar = ({ isNavOpen, setIsNavOpen }: PropsType) => {
   const { pendingTasks, completedTasks, totalTasks } = useTask();
   const modalRef = useFocusTrap(isNavOpen);
   useEscapeModal(isNavOpen, setIsNavOpen);
+  const onClick = () => {
+    if (isNavOpen) setIsNavOpen(false);
+  };
 
   const header = (
     <header className={"flex justify-between gap-4 items-start"}>
@@ -41,9 +44,20 @@ const Sidebar = ({ isNavOpen, setIsNavOpen }: PropsType) => {
       <p className="text-[0.8rem] text-text-muted font-medium mb-2">
         WORKSPACE
       </p>
-      <SidebarNavLink status="All tasks" count={totalTasks} to="/" />
-      <SidebarNavLink status="Pending" count={pendingTasks} to="/pending" />
       <SidebarNavLink
+        status="All tasks"
+        count={totalTasks}
+        to="/"
+        onClick={onClick}
+      />
+      <SidebarNavLink
+        status="Pending"
+        count={pendingTasks}
+        to="/pending"
+        onClick={onClick}
+      />
+      <SidebarNavLink
+        onClick={onClick}
         status="Completed"
         count={completedTasks}
         to="/completed"
