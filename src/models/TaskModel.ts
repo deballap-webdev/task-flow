@@ -5,7 +5,7 @@ const TaskSchema = z.object({
     .string()
     .max(80, "Max Limit Exceeded!")
     .trim()
-    .nonempty("Title is required"),
+    .min(1, "Title is required"),
   description: z.string().trim().optional(),
   priority: z.enum(["low", "medium", "high"]),
 });
