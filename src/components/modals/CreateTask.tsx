@@ -9,6 +9,7 @@ import TaskSchema from "../../models/TaskModel";
 import { type TaskSchemaType } from "../../models/TaskModel";
 import TitleField from "../TitleField";
 import generateTimeStamp from "../../utils/generateTimeStamp";
+import generateId from "../../utils/generateId";
 
 type Priority = "low" | "medium" | "high";
 
@@ -34,7 +35,7 @@ const CreateTask = ({ setIsCreateTaskOpen }: PropsType) => {
   const onSubmit: SubmitHandler<TaskSchemaType> = (data) => {
     const taskItem: TaskItemType = {
       ...data,
-      id: crypto.randomUUID(),
+      id: generateId(),
       timeStamp: generateTimeStamp(),
       status: "pending",
     };
