@@ -1,9 +1,13 @@
-import { useState } from "react";
 import { type TaskItemType } from "../../context/TaskProvider";
 import Xbutton from "../ui/Xbutton";
 import useTask from "../../hooks/useTask";
 import useEscapeModal from "../../hooks/useEscapeModal";
 import useFocusTrap from "../../hooks/useFocusTrap";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { TaskSchemaType } from "../../models/TaskModel";
+import TaskSchema from "../../models/TaskModel";
+import TitleField from "../TitleField";
 
 type Priority = "low" | "medium" | "high";
 
@@ -15,25 +19,25 @@ type PropsType = {
 };
 
 const EditTask = ({ setIsEditTaskOpen, task }: PropsType) => {
-  const [title, setTitle] = useState(task.title);
-  const [desc, setDesc] = useState(task.description);
-  const [priority, setPriority] = useState<Priority>(task.priority);
   const { dispatch, REDUCER_ACTION } = useTask();
   useEscapeModal(true, setIsEditTaskOpen);
   const modalRef = useFocusTrap(true);
 
-  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (title.length > 80 || !title.trim()) return;
+  const { control, register, handleSubmit } = useForm<TaskSchemaType>({
+    resolver: zodResolver(TaskSchema),
+    defaultValues: {
+      title: task.title,
+      description: task.description || "",
+      priority: task.priority,
+    },
+  });
+
+  const onSubmit: SubmitHandler<TaskSchemaType> = (data) => {
     const taskItem: TaskItemType = {
       ...task,
-      description: desc,
-      title: title.trim(),
-      priority,
+      ...data,
     };
     dispatch({ type: REDUCER_ACTION.EDIT, payload: taskItem });
-    setTitle("");
-    setDesc("");
     setIsEditTaskOpen(false);
   };
 
@@ -51,30 +55,7 @@ const EditTask = ({ setIsEditTaskOpen, task }: PropsType) => {
     </header>
   );
 
-  const titleField = (
-    <div className="flex flex-col">
-      <label htmlFor="taskTitle" className="font-bold text-[0.9rem]">
-        Title
-      </label>
-      <div className="flex flex-col items-end">
-        <input
-          type="text"
-          id="taskTitle"
-          placeholder="What needs to get done?"
-          className={`${title.length > 80 ? "text-danger" : "text-text-secondary"} input`}
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          required
-          autoComplete="off"
-        />
-        <p
-          className={` text-[0.8rem] font-medium ${title.length > 80 ? "text-danger" : "text-text-secondary"}`}
-        >
-          {title.length}/80 {title.length > 80 && <>Max Limit Exceeded!</>}
-        </p>
-      </div>
-    </div>
-  );
+  const titleField = <TitleField control={control} register={register} />;
 
   const descField = (
     <div>
@@ -83,12 +64,11 @@ const EditTask = ({ setIsEditTaskOpen, task }: PropsType) => {
         <span className="font-normal text-text-muted">{"(optional)"}</span>
       </label>
       <textarea
+        {...register("description")}
         id="taskDesc"
         placeholder="Add a few details..."
         className="input"
         rows={4}
-        value={desc}
-        onChange={(e) => setDesc(e.target.value)}
         autoComplete="off"
       ></textarea>
     </div>
@@ -98,18 +78,12 @@ const EditTask = ({ setIsEditTaskOpen, task }: PropsType) => {
     <div className="flex flex-col">
       <label htmlFor="taskPriority">Priority</label>
       <select
-        name="taskPriority"
+        {...register("priority")}
         id="taskPriority"
         className="border border-border-default rounded-md px-3 py-2 text-[0.8rem] font-medium text-text-primary focus:outline-1 focus:outline-primary shadow-sm"
-        onChange={(e) => setPriority(e.target.value as Priority)}
-        value={priority}
       >
         {priorityArray.map((prty: Priority) => (
-          <option
-            key={prty}
-
-            value={prty}
-          >
+          <option key={prty} value={prty}>
             {prty[0].toUpperCase() + prty.slice(1)}
           </option>
         ))}
@@ -121,7 +95,6 @@ const EditTask = ({ setIsEditTaskOpen, task }: PropsType) => {
     <div className="flex justify-end gap-2">
       <button
         type="button"
-
         className="shadow-sm border-border-default border rounded-[10px] px-3 py-1.5 font-medium text-text-primary cursor-pointer focus:outline-1 focus:outline-primary bg-bg-surface hover:filter hover:brightness-[97.5%]"
         onClick={() => setIsEditTaskOpen(false)}
       >
@@ -149,7 +122,7 @@ const EditTask = ({ setIsEditTaskOpen, task }: PropsType) => {
     >
       <form
         className="bg-bg-surface flex my-auto flex-col gap-4 rounded-lg p-4 w-[clamp(250px,50vw,480px)]"
-        onSubmit={handleSubmit}
+        onSubmit={handleSubmit(onSubmit)}
       >
         {header}
         {titleField}
